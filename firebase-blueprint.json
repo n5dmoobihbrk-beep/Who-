@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Tracks the teacher player's unlocked stage and aggregate classroom detective score across all 20 levels.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Teacher display name shown on the classroom badge."
+        },
+        "unlockedLevel": {
+          "type": "integer",
+          "description": "Highest unlocked classroom level from 1 to 20."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Sum of best scores earned across completed levels."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Sum of best stars earned across completed levels (0 to 60)."
+        },
+        "levelsCompleted": {
+          "type": "integer",
+          "description": "Count of distinct levels completed (0 to 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "unlockedLevel",
+        "totalScore",
+        "totalStars",
+        "levelsCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LevelProgress": {
+      "title": "LevelProgress",
+      "description": "Best performance record for a single classroom stage (1 through 20).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the player."
+        },
+        "levelNumber": {
+          "type": "integer",
+          "description": "Classroom stage number from 1 to 20."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Best star rating earned for this stage (1 to 3)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest score earned on this stage."
+        },
+        "bestTimeLeftSec": {
+          "type": "integer",
+          "description": "Best remaining time in seconds upon solving the stage."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Total completed runs on this stage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when level record was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when level record was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "levelNumber",
+        "stars",
+        "bestScore",
+        "bestTimeLeftSec",
+        "attempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Per-user teacher profile and overall progress across the 20 classroom levels."
+    },
+    "/users/{userId}/levels/{levelId}": {
+      "schema": {
+        "$ref": "#/entities/LevelProgress"
+      },
+      "description": "Per-user best scores, stars, and completion counts for each of the 20 levels."
+    }
+  }
+}

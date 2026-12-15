@@ -1,11 +1,33 @@
-<div align="center">
+# كاشف المشاغب (Classroom Detective)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+لعبة صف مدرسي تفاعلية تعمل بنظام أندرويد (Kotlin + Jetpack Compose + Material 3)، تتقمص فيها دور **الأستاذ** لاكتشاف الطالب المشاغب عبر **٢٠ مرحلة متصاعدة الصعوبة**.
 
-  <h1>Built with AI Studio</h2>
+## مميزات التطبيق
+- **٢٠ مرحلة متدرجة الصعوبة** مقسمة إلى ٥ فصول (من ٤ طلاب في البداية حتى ١٥ طالباً في المرحلة النهائية).
+- **أسلوب تحقيق تفاعلي**: أدلة على السبورة، تفتيش المقاعد، إفادات الطلاب، شهادات الجيران، أداة تلميح، وعدّاد زمني مع فرص محدودة.
+- **حفظ التقدم والنجوم سحابياً**: تسجيل الدخول عبر Google (Credential Manager) ومزامنة النقاط والنجوم عبر Firebase Firestore.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## تحويل المشروع إلى تطبيق (APK / AAB)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### ١. من داخل AI Studio
+يمكنك مباشرة دفع المشروع إلى GitHub أو توليد ملف **APK / AAB** جاهز للتثبيت من قائمة الإعدادات في المنصة.
 
-</div>
+### ٢. تلقائياً عبر GitHub Actions
+عند رفع المشروع إلى GitHub على فرع `main` أو `master`، يعمل ملف البناء التلقائي `.github/workflows/android-build.yml` ويقوم بـ:
+1. تشغيل اختبارات المراحل العشرين.
+2. بناء ملف `app-debug.apk`.
+3. إتاحة تحميل ملف الـ APK مباشرة من تبويب **Actions** داخل مستودعك على GitHub.
+
+### ٣. محلياً عبر Android Studio أو الطرفية
+```bash
+# فك مفتاح التطوير إن لم يكن موجوداً
+[ -f debug.keystore ] || base64 -d debug.keystore.base64 > debug.keystore
+
+# بناء ملف APK للتجربة
+./gradlew :app:assembleDebug
+```
+سيتم إنشاء الملف في المسار:
+`app/build/outputs/apk/debug/app-debug.apk`
+
+## ملاحظة للنشر على Google Play (Release Build)
+عند إنشاء نسخة Release موقعة بمفتاح نشر خاص بك (`my-upload-key.jks`)، أضف بصمتي `SHA-1` و `SHA-256` الخاصتين بمفتاح النشر إلى إعدادات تطبيق أندرويد في **Firebase Console** حتى يعمل تسجيل الدخول عبر Google بسلاسة في نسخة الإنتاج.

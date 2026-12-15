@@ -1,0 +1,6 @@
+{
+  "name": "كاشف المشاغب",
+  "description": "لعبة صف مدرسي من 20 مرحلة تتقمص فيها دور الأستاذ لاكتشاف الطالب المشاغب مع تصاعد الصعوبة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
